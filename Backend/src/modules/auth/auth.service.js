@@ -22,9 +22,9 @@ export async function registerUser({ name, email, password }) {
   if (Object.keys(errors).length > 0) {
     throw new ApiError(400, 'VALIDATION_ERROR', 'Invalid input', errors);
   }
-
+  
   const passwordHash = await bcrypt.hash(password, 10);
-
+  
   try {
     const id = await authRepository.createUser({ name, email, passwordHash });
     return { id, name, email, role: 'user' };

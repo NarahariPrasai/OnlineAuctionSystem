@@ -10,3 +10,7 @@ export async function login(req, res){
     const result = await authService.loginUser(req.body ?? {});
     sendSuccess(res, result, 'Login Successful');
 }
+
+export async function me(req, res){
+    sendSuccess(res, req.user, 'Current User');
+}
